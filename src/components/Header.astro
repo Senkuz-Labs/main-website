@@ -1,0 +1,35 @@
+---
+import { nav, site } from '../data/site';
+import Button from './Button.astro';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">
+      <img src="/logo-black.png" alt="" width="34" height="33" />
+      <span>{site.name}</span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <Button href="/contact/" small>{site.cta}</Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+  const nav = document.getElementById('site-nav')!;
+  const setOpen = (open: boolean) => {
+    button.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); button.focus(); }
+  });
+</script>

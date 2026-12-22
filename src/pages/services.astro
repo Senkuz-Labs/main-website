@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, useCases } from '../data/content';
+
+const get = [
+  { title: 'A test set for your task', text: 'Built around your own definition of correct.' },
+  { title: 'A dashboard', text: 'Results over time, in one place.' },
+  { title: 'A written report', text: 'With its limits stated plainly.' },
+  { title: 'Regression checks', text: 'On future changes, before they reach users.' },
+];
+---
+<Base title="Services" description="Evaluation audits, ongoing assurance and fixes for AI that extracts data or generates output people act on.">
+  <PageHero kicker="Services" title="Check it, watch it, fix it" lead="Find out whether your AI is right, keep it that way, and fix what isn’t." />
+
+  {services.map((s, i) => (
+    <section class:list={['section', 'ruled', i % 2 === 0 && 'white']} id={s.id}>
+      <div class="wrap service">
+        <span class="service-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+        <div>
+          <h2>{s.title}</h2>
+          <p class="lead">{s.summary}</p>
+          <h4>{s.why}</h4>
+          <p>{s.whyText}</p>
+        </div>
+        <ul class="checks">{s.includes.map((item) => <li><Icon name="check" />{item}</li>)}</ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section inked">
+    <div class="wrap aside">
+      <h2>What you get</h2>
+      <ol class="big-list">
+        {get.map((g) => <li><h3>{g.title}</h3><p>{g.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Examples of what the method applies to</p>
+      <h2>Same method, other fields</h2>
+    </div>
+    <div class="index-strip spaced">
+      <ul class="wrap">
+        {useCases.map((u) => <li><Icon name={u.icon} /><div><strong>{u.title}</strong><span>{u.fields}</span></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

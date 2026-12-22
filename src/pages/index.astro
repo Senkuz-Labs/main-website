@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import ReleaseCheck from '../components/ReleaseCheck.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import ExampleTable from '../components/ExampleTable.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+import { steps, useCases } from '../data/content';
+
+const problems = [
+  { title: 'Demos look good', text: 'A few good examples say little about the thousandth case.' },
+  { title: 'Errors hide in the details', text: 'A wrong date or dose reads just like a right one.' },
+  { title: 'One fix breaks another', text: 'Without a fixed test, you find out from your users.' },
+];
+---
+<Base description="We check whether the AI your business relies on is actually right, and whether the last change made it better or worse.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Independent AI evaluation</p>
+        <h1>No number, <mark>no change.</mark></h1>
+        <p class="lead">Know your AI is right before your customers find out it isn’t. We check every claim of “better” before it ships.</p>
+        <div class="actions">
+          <Button href="/contact/" arrow>{site.cta}</Button>
+          <Button href="/how-it-works/" variant="ghost">See how it works</Button>
+        </div>
+      </div>
+      <ReleaseCheck />
+    </div>
+  </section>
+
+  <section class="index-strip" aria-label="Examples of what we check">
+    <ul class="wrap">
+      {useCases.map((u) => <li><Icon name={u.icon} /><div><strong>{u.title}</strong><span>{u.fields}</span></div></li>)}
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="wrap aside">
+      <div class="sticky">
+        <p class="kicker">The problem</p>
+        <h2>Looks right isn’t the same as right</h2>
+      </div>
+      <ol class="big-list">
+        {problems.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <p class="kicker">Services</p>
+      <h2>Three ways we can help</h2>
+      <ServiceRows />
+    </div>
+  </section>
+
+  <section class="section inked">
+    <div class="wrap">
+      <p class="kicker">Method</p>
+      <h2>Seven steps, same order every time</h2>
+      <ol class="rail">
+        {steps.map((s, i) => <li><span>0{i + 1}</span>{s.title}</li>)}
+      </ol>
+      <Button href="/how-it-works/" variant="accent" arrow>Read the method</Button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap example-layout">
+      <ExampleTable />
+      <div>
+        <p class="kicker">Example</p>
+        <h2>One wrong field can matter most</h2>
+        <p class="lead">We don’t sell an AI model. Our job is to tell you what’s true about yours, including the limits of our own checks.</p>
+        <a class="more" href="/about/">About {site.name} <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq />
+  <CtaBand />
+</Base>

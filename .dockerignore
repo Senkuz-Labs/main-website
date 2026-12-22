@@ -1,0 +1,8 @@
+# Allow-list: only website files reach the build, so internal documents can never ship.
+*
+!package.json
+!package-lock.json
+!astro.config.mjs
+!nginx.conf
+!src
+!public

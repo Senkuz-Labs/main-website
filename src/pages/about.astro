@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+
+const principles = [
+  { title: 'Silent errors are the real risk', text: 'An error nobody can see is worse than one that gets routed to a person for review.' },
+  { title: 'Safety is pass or fail', text: 'The mistakes that matter most are never averaged away into a friendly overall score.' },
+  { title: 'The test belongs to your problem', text: 'It is built for your task and kept apart from model suppliers.' },
+  { title: 'We state our limits', text: 'What was measured and what was estimated are labelled in the report.' },
+  { title: 'People define the right answers', text: 'Reference answers are written and checked by qualified reviewers, not scraped.' },
+];
+---
+<Base title="About" description={`Who ${site.name} is, what we believe and how we work.`}>
+  <PageHero kicker="About" title={`About ${site.name}`} lead="We measure whether AI workflows actually work, and keep measuring after they ship." />
+
+  <section class="section">
+    <div class="wrap columns two">
+      <div><h2>Vision</h2><p class="lead">Every AI-assisted decision comes with an accuracy figure you can defend.</p></div>
+      <div><h2>Mission</h2><p class="lead">Give organisations the evidence to deploy AI with confidence, and the alarms to stop deploying it blindly.</p></div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap split">
+      <h2>What we hold to</h2>
+      <ul class="principles">
+        {principles.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Team</h2>
+      <div class="cards team">
+        {site.team.map((m) => (
+          <article class="card">
+            <div class="visual"><span class="avatar" aria-hidden="true">?</span></div>
+            <div class="card-body"><h3>{m.name}</h3><p class="role">{m.role}</p><p>{m.bio}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

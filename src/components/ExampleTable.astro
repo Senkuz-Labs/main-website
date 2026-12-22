@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+const rows = [
+  { field: 'Lisinopril: dose', expected: '10 mg', got: '10 mg', pass: true },
+  { field: 'Lisinopril: frequency', expected: 'daily', got: 'daily', pass: true },
+  { field: 'Ibuprofen: status', expected: 'stopped', got: 'continued', pass: false },
+];
+---
+<figure class="example">
+  <figcaption><span class="tag neutral">Illustrative example, made-up data</span></figcaption>
+  <blockquote>“Continue lisinopril 10 mg daily. Stopped ibuprofen because of stomach upset.”</blockquote>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Expected</th><th scope="col">AI produced</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr class:list={[!r.pass && 'row-fail']}>
+            <th scope="row">{r.field}</th><td>{r.expected}</td><td>{r.got}</td>
+            <td><span class:list={['tag', r.pass ? 'pass' : 'fail']}><Icon name={r.pass ? 'check' : 'x'} />{r.pass ? 'Pass' : 'Fail'}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="example-point">A summary that reads well can still be wrong on the field that matters.</p>
+</figure>

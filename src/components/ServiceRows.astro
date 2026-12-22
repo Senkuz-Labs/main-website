@@ -1,0 +1,14 @@
+---
+import { services } from '../data/content';
+import Icon from './Icon.astro';
+---
+<div class="rows">
+  {services.map((s, i) => (
+    <a class="row" href={`/services/#${s.id}`}>
+      <span class="row-num">{String.fromCharCode(65 + i)}</span>
+      <h3>{s.title}</h3>
+      <p>{s.summary}</p>
+      <Icon name="arrow" />
+    </a>
+  ))}
+</div>

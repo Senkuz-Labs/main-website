@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import ExampleTable from '../components/ExampleTable.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { steps } from '../data/content';
+---
+<Base title="How it works" description="Seven steps: agree what correct means, test, score, compare, check, fix, and keep watching.">
+  <PageHero kicker="Method" title="How we evaluate" lead="Seven steps from “it seems fine” to a result you can compare." />
+
+  <section class="section white">
+    <ol class="wrap ledger">
+      {steps.map((s, i) => (
+        <li>
+          <span class="ledger-num">0{i + 1}</span>
+          <h2>{s.title}</h2>
+          <p>{s.short}</p>
+          <Icon name={s.icon} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="example">
+    <div class="wrap example-layout">
+      <ExampleTable />
+      <div>
+        <p class="kicker">Example</p>
+        <h2>A worked example</h2>
+        <p class="lead">A clinic visit note, and what an AI system might pull from it.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

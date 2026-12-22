@@ -1,0 +1,36 @@
+---
+import { nav, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-statement">No number,<br /><mark>no change.</mark></p>
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img src="/logo-white.png" alt="" width="40" height="39" />
+          <span>{site.name}</span>
+        </a>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Reach us</h2>
+        <ul>
+          <li><a class="underline" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.phone}</li>
+          <li>{site.address}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>{site.socials.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="footer-base">© {year} {site.name}. All rights reserved.</div>
+  </div>
+</footer>

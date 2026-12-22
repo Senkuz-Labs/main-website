@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+import Button from './Button.astro';
+---
+<section class="cta">
+  <div class="wrap cta-grid">
+    <h2>Which AI output do you need to trust?</h2>
+    <div>
+      <p>One workflow is enough to start. Please leave sensitive data out of your first message.</p>
+      <Button href="/contact/" arrow>{site.cta}</Button>
+    </div>
+  </div>
+</section>

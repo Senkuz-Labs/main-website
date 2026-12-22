@@ -1,0 +1,17 @@
+---
+import { faqs } from '../data/content';
+---
+<section class="section" id="questions">
+  <div class="wrap narrow">
+    <p class="kicker">Questions</p>
+    <h2>Before you ask us</h2>
+    <div class="faq">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

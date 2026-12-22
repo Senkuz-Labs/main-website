@@ -1,0 +1,73 @@
+---
+import { site } from '../data/site';
+---
+<form class="form" novalidate>
+  <h2>{site.cta}</h2>
+  <p class="hint">Send a short note about the workflow you want checked.</p>
+  <div class="form-pair">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" required maxlength="100" aria-describedby="name-error" />
+      <span class="error" id="name-error"></span>
+    </div>
+    <div class="field">
+      <label for="email">Work email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="email-error" />
+      <span class="error" id="email-error"></span>
+    </div>
+  </div>
+  <div class="field">
+    <label for="company">Company <small>(optional)</small></label>
+    <input id="company" name="company" autocomplete="organization" maxlength="100" />
+  </div>
+  <div class="field">
+    <label for="message">What should we evaluate?</label>
+    <textarea id="message" name="message" rows="5" required minlength="20" maxlength="2000" aria-describedby="message-hint message-error"></textarea>
+    <span class="hint" id="message-hint">At least 20 characters. Please leave out sensitive data.</span>
+    <span class="error" id="message-error"></span>
+  </div>
+  {/* Disabled until the script loads, so details can never be sent by a plain form submit. */}
+  <button class="button button-solid" type="submit" disabled>Send your note</button>
+  <noscript><p class="hint">This form needs JavaScript. You can email {site.email} instead.</p></noscript>
+  <p class="notice" role="status" hidden>
+    This form isn’t connected yet, so nothing was sent or saved. Please email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a> instead.
+  </p>
+</form>
+
+<script>
+  // Placeholder form: validates only. Nothing is sent or stored until a backend is connected.
+  const form = document.querySelector<HTMLFormElement>('.form')!;
+  const notice = form.querySelector<HTMLElement>('.notice')!;
+  const fields = ['name', 'email', 'message'].map((id) => document.getElementById(id) as HTMLInputElement);
+
+  const problem = (field: HTMLInputElement) => {
+    const value = field.value.trim();
+    if (!value) return 'This field is required.';
+    if (field.type === 'email' && field.validity.typeMismatch) return 'Enter an email address like you@company.com.';
+    if (field.id === 'message' && value.length < 20) return `Add a bit more detail (${20 - value.length} more characters).`;
+    return '';
+  };
+
+  const check = (field: HTMLInputElement) => {
+    const text = problem(field);
+    document.getElementById(`${field.id}-error`)!.textContent = text;
+    field.setAttribute('aria-invalid', String(Boolean(text)));
+    return !text;
+  };
+
+  fields.forEach((field) =>
+    field.addEventListener('input', () => {
+      notice.hidden = true;
+      if (field.getAttribute('aria-invalid') === 'true') check(field);
+    }),
+  );
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const invalid = fields.filter((field) => !check(field));
+    notice.hidden = invalid.length > 0;
+    invalid[0]?.focus();
+  });
+
+  form.querySelector('button')!.disabled = false;
+</script>

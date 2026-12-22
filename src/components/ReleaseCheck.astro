@@ -1,0 +1,27 @@
+---
+// Made-up data: shows the idea of comparing the same fixed cases before and after a change.
+const cases = [
+  { name: 'Dose', before: true, after: true },
+  { name: 'Frequency', before: false, after: true },
+  { name: 'Medicine status', before: true, after: false },
+  { name: 'Follow-up date', before: false, after: true },
+  { name: 'Allergy', before: true, after: true },
+];
+const mark = (pass: boolean) => (pass ? 'Pass' : 'Fail');
+---
+<figure class="release">
+  <figcaption><span>Release check</span><span>Illustrative</span></figcaption>
+  <table>
+    <thead><tr><th scope="col">Same case</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <tbody>
+      {cases.map((c) => (
+        <tr class:list={[c.before && !c.after && 'broke']}>
+          <th scope="row">{c.name}</th>
+          <td><span class:list={['mark', c.before ? 'pass' : 'fail']}>{mark(c.before)}</span></td>
+          <td><span class:list={['mark', c.after ? 'pass' : 'fail']}>{mark(c.after)}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="verdict"><strong>Hold</strong><p>Two cases got better. One that worked is now broken.</p></div>
+</figure>
