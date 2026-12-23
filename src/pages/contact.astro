@@ -12,7 +12,7 @@ import { site } from '../data/site';
         <p class="lead">Which system, what it produces, and what goes wrong when it is wrong.</p>
         <dl>
           <dt>Email</dt><dd><a class="underline" href={`mailto:${site.email}`}>{site.email}</a></dd>
-          <dt>Phone</dt><dd>{site.phone}</dd>
+          <dt>Phone</dt><dd><a class="underline" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></dd>
           <dt>Address</dt><dd>{site.address}</dd>
         </dl>
       </div>

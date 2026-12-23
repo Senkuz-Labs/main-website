@@ -6,8 +6,8 @@ export const site = {
   name: 'Senkuz Labs',
   tagline: 'No number, no change.',
   cta: 'Request an evaluation',
-  email: 'hello@example.com', // placeholder
-  phone: '[Contact number]',
+  email: 'senkuzlabs@gmail.com',
+  phone: '+63 938 649 2792',
   address: '[Office address]',
   socials: [
     // Replace '#' with real profile links.

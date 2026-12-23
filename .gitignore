@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .astro/
+
+# Internal company documents: keep them out of the repository
+01-company-dossier.md
+03-application-answers.md
+worflow.md
