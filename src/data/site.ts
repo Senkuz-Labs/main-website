@@ -9,9 +9,8 @@ export const site = {
   email: 'senkuzlabs@gmail.com',
   phone: '+63 938 649 2792',
   socials: [
-    // Replace '#' with real profile links.
-    { label: 'X (Twitter)', href: '#' },
-    { label: 'Facebook', href: '#' },
+    { label: 'X (Twitter)', href: 'https://x.com/senkuz_labs' },
+    { label: 'Facebook', href: 'https://www.facebook.com/people/Senkuz-Labs/61580668181761/' },
   ],
   team: [
     { name: '[Team member name]', role: 'Founder', bio: '[Short bio: background and what they own.]' },

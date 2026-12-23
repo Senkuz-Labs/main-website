@@ -1,7 +1,13 @@
 ---
 import { site } from '../data/site';
+
+// Read at build time from .env (see compose.yaml).
+const accessKey = process.env.WEB3FORMS_API_KEY ?? '';
+if (!accessKey) console.warn('[contact-form] WEB3FORMS_API_KEY is not set: the form will not send messages.');
 ---
-<form class="form" novalidate>
+<form class="form" novalidate data-key={accessKey} data-email={site.email} data-endpoint="https://api.web3forms.com/submit">
+  {/* Spam trap: people never see it, bots tend to tick it. */}
+  <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
   <h2>{site.cta}</h2>
   <p class="hint">Send a short note about the workflow you want checked.</p>
   <div class="form-pair">
@@ -29,15 +35,15 @@ import { site } from '../data/site';
   {/* Disabled until the script loads, so details can never be sent by a plain form submit. */}
   <button class="button button-solid" type="submit" disabled>Send your note</button>
   <noscript><p class="hint">This form needs JavaScript. You can email {site.email} instead.</p></noscript>
-  <p class="notice" role="status" hidden>
-    This form isn’t connected yet, so nothing was sent or saved. Please email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a> instead.
-  </p>
+  <p class="hint">Your note is emailed to us through Web3Forms. We use your details only to reply.</p>
+  <p class="notice" role="status" hidden></p>
 </form>
 
 <script>
-  // Placeholder form: validates only. Nothing is sent or stored until a backend is connected.
   const form = document.querySelector<HTMLFormElement>('.form')!;
   const notice = form.querySelector<HTMLElement>('.notice')!;
+  const button = form.querySelector('button')!;
+  const email = form.dataset.email!;
   const fields = ['name', 'email', 'message'].map((id) => document.getElementById(id) as HTMLInputElement);
 
   const problem = (field: HTMLInputElement) => {
@@ -62,12 +68,46 @@ import { site } from '../data/site';
     }),
   );
 
-  form.addEventListener('submit', (event) => {
+  const show = (text: string) => {
+    notice.textContent = text;
+    notice.hidden = false;
+  };
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    notice.hidden = true;
     const invalid = fields.filter((field) => !check(field));
-    notice.hidden = invalid.length > 0;
-    invalid[0]?.focus();
+    if (invalid.length) return invalid[0].focus();
+
+    const { key, endpoint } = form.dataset;
+    if (!key) return show(`Not sent (error CF-NOKEY: the form is not set up). Please email ${email} instead.`);
+
+    const data = new FormData(form);
+    data.set('access_key', key);
+    data.set('subject', 'Website enquiry: evaluation request');
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    let code = 'CF-NETWORK';
+    try {
+      const response = await fetch(endpoint!, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+        signal: AbortSignal.timeout(15000),
+      });
+      code = `CF-HTTP-${response.status}`;
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message);
+      form.reset();
+      show('Thanks, your note was sent. We will reply by email.');
+    } catch (error) {
+      console.error(`[contact-form] ${code}`, error);
+      show(`We couldn’t send your note (error ${code}). Your text is still here. Try again, or email ${email}.`);
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send your note';
+    }
   });
 
-  form.querySelector('button')!.disabled = false;
+  button.disabled = false;
 </script>

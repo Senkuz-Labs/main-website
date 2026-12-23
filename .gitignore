@@ -6,3 +6,8 @@ dist/
 01-company-dossier.md
 03-application-answers.md
 worflow.md
+
+# Local settings and keys
+.env
+.env.*
+!.env.example

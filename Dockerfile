@@ -3,6 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Ends up in the page HTML, which Web3Forms keys are designed for.
+ARG WEB3FORMS_API_KEY
 RUN npm run build
 
 # Unprivileged nginx: the server does not run as root.

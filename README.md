@@ -13,11 +13,15 @@ docker compose --profile dev down  # stop everything
 Edit [src/data/site.ts](src/data/site.ts): email, phone, social links and team.
 Page wording shared between pages is in [src/data/content.ts](src/data/content.ts).
 
+## Contact form
+
+The form emails messages through [Web3Forms](https://web3forms.com) (free plan: monthly limit).
+Copy `.env.example` to `.env`, set `WEB3FORMS_API_KEY`, then rebuild. Any host that builds the
+site needs the same variable. Without it the form shows error `CF-NOKEY`.
+
 ## Before going live
 
-- Connect the contact form. It currently only validates and sends nothing
-  ([src/components/ContactForm.astro](src/components/ContactForm.astro)).
-- Add a privacy notice once the form collects real details.
+- Add a full privacy notice: the form now collects names and email addresses.
 - Choose a domain and hosting, and serve it over HTTPS.
 - Complete the trademark and domain check for the name.
 
