@@ -8,9 +8,9 @@ docker run --rm -v "${PWD}:/app" mcr.microsoft.com/playwright:v1.55.0-noble sh /
 
 | File in `out/` | Use | Design size |
 | --- | --- | --- |
-| `profile-picture.png` | Facebook and LinkedIn logo | 1080×1080 |
+| `profile-picture.png` | Facebook and X profile picture | 1080×1080 |
 | `cover-facebook.png` | Facebook page cover | 1640×624 |
-| `cover-linkedin.png` | LinkedIn company page cover | 1128×191 |
+| `cover-x.png` | X header | 1500×500 |
 | `post-vision.png`, `post-mission.png` | Feed posts | 1080×1350 |
 
 All but the profile picture are exported at twice the design size so they stay sharp.

@@ -65,17 +65,17 @@ const graphics = {
     <p>We check whether your AI is actually right, before your customers do.</p><div class="kicker">Independent AI evaluation</div></main>`,
   },
 
-  // LinkedIn puts the page logo over the lower left, so the content sits to the right of it.
-  'cover-linkedin': {
-    w: 1128, h: 191,
+  // X puts the profile picture over the lower left and trims top and bottom on some screens.
+  'cover-x': {
+    w: 1500, h: 500,
     html: `<style>
-    body{background:#14130f;color:#fffdf7}
-    main{position:absolute;left:300px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
-    h1{font-size:54px;line-height:1;letter-spacing:-.04em;white-space:nowrap}h1 em{font-style:normal;color:#e4ff3a}
-    .kicker{--k:14px;margin-top:18px}.kicker:before{border-color:#e4ff3a}
-    img{position:absolute;right:44px;top:42px;width:110px}
+    body{background:#14130f;color:#fffdf7;position:relative}
+    main{position:absolute;left:380px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+    h1{font-size:96px;line-height:1.02;letter-spacing:-.045em}h1 em{display:block;font-style:normal;color:#e4ff3a}
+    .kicker{--k:20px;margin-top:30px}.kicker:before{border-color:#e4ff3a}
+    img{position:absolute;right:110px;top:135px;width:240px}
     </style>
-    <main><h1>No number, <em>no change.</em></h1><div class="kicker">Independent AI evaluation</div></main><img src="${logo('white')}">`,
+    <main><h1>No number,<em>no change.</em></h1><div class="kicker">Independent AI evaluation</div></main><img src="${logo('white')}">`,
   },
 
   'profile-picture': {

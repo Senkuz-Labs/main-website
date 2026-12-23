@@ -10,7 +10,7 @@ export const site = {
   phone: '+63 938 649 2792',
   socials: [
     // Replace '#' with real profile links.
-    { label: 'LinkedIn', href: '#' },
+    { label: 'X (Twitter)', href: '#' },
     { label: 'Facebook', href: '#' },
   ],
   team: [
