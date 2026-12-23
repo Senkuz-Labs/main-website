@@ -8,7 +8,6 @@ export const site = {
   cta: 'Request an evaluation',
   email: 'senkuzlabs@gmail.com',
   phone: '+63 938 649 2792',
-  address: '[Office address]',
   socials: [
     // Replace '#' with real profile links.
     { label: 'LinkedIn', href: '#' },

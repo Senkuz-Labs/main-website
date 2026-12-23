@@ -10,7 +10,7 @@ docker compose --profile dev down  # stop everything
 
 ## Filling in placeholders
 
-Edit [src/data/site.ts](src/data/site.ts): email, phone, address, social links and team.
+Edit [src/data/site.ts](src/data/site.ts): email, phone, social links and team.
 Page wording shared between pages is in [src/data/content.ts](src/data/content.ts).
 
 ## Before going live
